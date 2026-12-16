@@ -1,0 +1,12 @@
+---
+bravado: '1.0'
+info:
+  title: Test API
+  description: Testing bravado-core
+  version: '1.0.0'
+basePath: /
+authGroups:
+  admin:
+    - read
+    - write
+    - admin

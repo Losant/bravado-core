@@ -185,5 +185,5 @@ jobs:
             --repo "${{ github.repository }}" \
             --title "$TITLE" \
             --body "$BODY" \
-            --base develop \
+            --base master \
             --assignee eeerin

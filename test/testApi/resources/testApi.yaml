@@ -1,0 +1,60 @@
+---
+x-bravado-controller: testApi.js
+path: /testApi
+links:
+  canonical:
+    href: /testApi
+actions:
+  echo:
+    method: POST
+    path: /echo
+    params:
+      - name: message
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+      - name: count
+        in: query
+        schema:
+          type: integer
+      - name: payload
+        in: body
+        schema:
+          $ref: '#/definitions/testItem'
+    responses:
+      200:
+        description: Success
+  secureAction:
+    method: GET
+    path: /secure
+    auth:
+      - write
+    responses:
+      200:
+        description: Success
+  item:
+    method: GET
+    path: /items/{id}
+    params:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/definitions/objectId'
+    responses:
+      200:
+        description: Success
+  list:
+    method: GET
+    path: /items
+    responses:
+      200:
+        description: Success
+  explode:
+    method: GET
+    path: /explode
+    responses:
+      200:
+        description: Success
