@@ -1,6 +1,6 @@
 {
   "name": "bravado-core",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "REST (Level 3/HATEOAS) API Framework",
   "directories": {
     "lib": "lib"
@@ -11,12 +11,12 @@
     "lint": "eslint . --ext .js",
     "lint:fix": "pnpm lint --fix",
     "lint:changed": "lint-staged",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "JWT_ALGO=HS256 JWT_SECRET='ssshhh' mocha test/index-spec.js --timeout 15000"
   },
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "main": "lib/index.js",
   "author": "Losant <hello@losant.com>",
   "license": "MIT",
@@ -40,20 +40,19 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "convict": "^6.2.5",
-    "error": "^7.2.1",
-    "fast-jwt": "^6.3.7",
+    "fast-jwt": "^6.3.8",
     "fs-extra": "^11.4.1",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.0",
     "json-refs": "^3.0.15",
-    "lodash": "^4.18.1",
     "node-dir": "^0.1.17",
-    "traverse": "^0.6.14",
+    "omnibelt": "^5.0.0",
     "uri-template": "^2.0.0"
   },
   "devDependencies": {
-    "@losant/eslint-config-losant": "^2.1.0",
-    "eslint": "^9.39.5",
+    "@losant/eslint-config-losant": "^3.0.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3"
+    "lint-staged": "^17.7.0",
+    "mocha": "^12.0.3",
+    "should": "^13.2.3"
   }
 }
